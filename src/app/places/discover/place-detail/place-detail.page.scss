@@ -1,0 +1,31 @@
+.rating-text {
+  padding-left: 8px;
+  padding-right: 8px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #b88a44;
+}
+.detail-item-label {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.bookable {
+  background-color: #d4edda; /* light green */
+  color: #155724; /* dark green text */
+  border: 1px solid #c3e6cb;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.booked {
+  background-color: #f8d7da; /* light red/pink */
+  color: #721c24; /* dark red text */
+  border: 1px solid #f5c6cb;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-weight: 500;
+  text-align: center;
+}

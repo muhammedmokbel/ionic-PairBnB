@@ -1,0 +1,151 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Book Your stay</ion-title>
+    <ion-buttons slot="primary">
+      <ion-button (click)="onClose()" shape="round">
+        <ion-icon slot="icon-only" name="close-circle-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-grid>
+    <ion-row>
+      <ion-col>
+        <img [src]="selectedPlace?.offerImages?.[0]" class="rounded-img" />
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col>
+        <h3>{{ selectedPlace?.offerTitle | uppercase }}</h3>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+  <form [formGroup]="form" (ngSubmit)="onBook()">
+    <ion-grid>
+      <ion-row>
+        <ion-col size="6">
+          <ion-item>
+            <ion-input
+              type="text"
+              label="First Name"
+              labelPlacement="floating"
+              formControlName="firstName"
+            ></ion-input>
+          </ion-item>
+        </ion-col>
+
+        <ion-col size="6">
+          <ion-item>
+            <ion-input
+              type="text"
+              label="Last Name"
+              labelPlacement="floating"
+              formControlName="lastName"
+            ></ion-input>
+          </ion-item>
+        </ion-col>
+      </ion-row>
+      <ion-row class="ion-padding">
+        <ion-col
+          size="6"
+          *ngIf="
+            form.controls['firstName'].invalid &&
+            (form.controls['firstName'].dirty ||
+              form.controls['firstName'].touched)
+          "
+        >
+          <ion-text color="danger">this first Name is required</ion-text>
+        </ion-col>
+
+        <ion-col
+          size="6"
+          *ngIf="
+            form.controls['lastName'].invalid &&
+            (form.controls['lastName'].dirty ||
+              form.controls['lastName'].touched)
+          "
+        >
+          <ion-text color="danger">the last name is required</ion-text>
+        </ion-col>
+      </ion-row>
+
+      <ion-row>
+        <ion-col>
+          <ion-item>
+            <ion-select
+              formControlName="guests"
+              label="Guests"
+              labelPlacement="floating"
+            >
+              <ion-select-option value="1">1 guest</ion-select-option>
+              <ion-select-option value="2">2 guests</ion-select-option>
+              <ion-select-option value="3">3 guests</ion-select-option>
+            </ion-select>
+          </ion-item>
+        </ion-col>
+      </ion-row>
+      <ion-row
+        *ngIf="
+          form.controls['guests'].invalid &&
+          (form.controls['guests'].dirty || form.controls['guests'].touched)
+        "
+        class="ion-padding"
+      >
+        <ion-col>
+          <ion-text color="danger">selecting guest is required</ion-text>
+        </ion-col>
+      </ion-row>
+      <ion-row>
+        <ion-col size="6">
+          <ion-item>
+            <div>
+              <ion-label>Check in</ion-label>
+              <ion-datetime-button datetime="checkIn"></ion-datetime-button>
+            </div>
+
+            <ion-modal [keepContentsMounted]="true">
+              <ng-template>
+                <ion-datetime
+                  [min]="today"
+                  formControlName="checkIn"
+                  showClearButton
+                  presentation="date"
+                  id="checkIn"
+                ></ion-datetime>
+              </ng-template>
+            </ion-modal>
+          </ion-item>
+        </ion-col>
+        <ion-col size="6">
+          <ion-item>
+            <div>
+              <ion-label>Check out</ion-label>
+              <ion-datetime-button datetime="checkOut"></ion-datetime-button>
+            </div>
+
+            <ion-modal [keepContentsMounted]="true">
+              <ng-template>
+                <ion-datetime
+                  [min]="this.form.value.checkIn"
+                  formControlName="checkOut"
+                  showClearButton
+                  presentation="date"
+                  id="checkOut"
+                ></ion-datetime>
+              </ng-template>
+            </ion-modal>
+          </ion-item>
+        </ion-col>
+      </ion-row>
+      <ion-row>
+        <ion-col>
+          <ion-button [disabled]="form.invalid" type="submit" expand="block">
+            Book
+          </ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </form>
+</ion-content>

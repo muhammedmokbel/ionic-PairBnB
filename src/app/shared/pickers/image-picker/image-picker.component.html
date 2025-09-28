@@ -1,0 +1,21 @@
+<div>
+  <ion-button expand="block" (click)="takePhoto()" class="primary">
+    <ion-icon slot="start" name="camera-outline"></ion-icon>
+    <ion-label>Add place Photos </ion-label>
+  </ion-button>
+</div>
+
+<ion-grid>
+  <ion-row>
+    <ion-col
+      class="image-container"
+      size="4"
+      *ngFor="let photo of selectedImage"
+    >
+      <ion-button (click)="deleteImage()" class="icon-image" fill="clear">
+        <ion-icon name="trash-outline" color="danger"></ion-icon>
+      </ion-button>
+      <ion-img class="image-picked" [src]="photo?.imageUrl"></ion-img>
+    </ion-col>
+  </ion-row>
+</ion-grid>

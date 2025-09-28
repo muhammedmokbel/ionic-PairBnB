@@ -1,0 +1,99 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Discover Places</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-grid>
+    <ion-row>
+      <ion-col>
+        <ion-segment
+          [(ngModel)]="placesType"
+          (ionChange)="filterPlaces($event)"
+          color="primary"
+        >
+          <ion-segment-button value="all"
+            ><ion-label style="font-size: 12px"
+              >All Places</ion-label
+            ></ion-segment-button
+          >
+          <ion-segment-button value="bookable"
+            ><ion-label style="font-size: 12px">
+              Bookable places</ion-label
+            ></ion-segment-button
+          >
+        </ion-segment>
+      </ion-col>
+    </ion-row>
+    <ion-row *ngIf="isLoading">
+      <ion-col size="6" offset="3" class="ion-text-center">
+        <ion-spinner color="primary"></ion-spinner>
+      </ion-col>
+    </ion-row>
+    <ion-row *ngIf="!isLoading && places?.length">
+      <ion-col size="12" size-md="6" offset-md="3">
+        <ion-card>
+          <ion-img [src]="places?.[0]?.offerImages?.[0]"></ion-img>
+          <ion-card-header>
+            <ion-card-title> {{places?.[0]?.offerTitle}} </ion-card-title>
+            <ion-card-subtitle color="primary"
+              >{{places?.[0]?.offerPrice| currency}}</ion-card-subtitle
+            >
+          </ion-card-header>
+          <ion-card-content>
+            <ion-label>{{places?.[0]?.offerDescription}}</ion-label>
+          </ion-card-content>
+
+          <div class="ion-text-end">
+            <ion-button (click)="routeToTrend(places[0].offerId )" fill="clear">
+              Show more
+            </ion-button>
+          </div>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+
+    <ion-row *ngIf="!isLoading && places?.length">
+      <ion-col>
+        <ion-list>
+          <ion-item
+            *ngFor="let place of places?.slice(1)"
+            [routerLink]="['/','places','tabs','discover',place.offerId]"
+            class="place-item ion-no-padding"
+            lines="none"
+          >
+            <ion-grid class="ion-no-padding">
+              <ion-row class="ion-no-padding">
+                <ion-col size="4">
+                  <ion-thumbnail>
+                    <img
+                      class="ion-object-fit-cover"
+                      [src]="place?.offerImages?.[0]"
+                    />
+                  </ion-thumbnail>
+                </ion-col>
+                <ion-col size="7" class="content-card-item">
+                  <h5>{{place.offerTitle}}</h5>
+                  <ion-label color="primary" class="padding-item"
+                    >{{place.offerPrice| currency}} / month</ion-label
+                  >
+                </ion-col>
+              </ion-row>
+            </ion-grid>
+          </ion-item>
+        </ion-list>
+      </ion-col>
+    </ion-row>
+
+    <div class="fallback-container" *ngIf="!places?.length && !isLoading">
+      <ion-img
+        class="image-fallback"
+        src="../../../assets/images/No Data Animation.gif"
+      ></ion-img>
+    </div>
+  </ion-grid>
+</ion-content>

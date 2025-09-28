@@ -1,0 +1,58 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>offers</ion-title>
+    <ion-buttons slot="end">
+      <ion-button
+        fill="clear"
+        [routerLink]="['/','places','tabs','offers','new-offer']"
+      >
+        <ion-icon name="add-circle-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-grid class="no-padding-x">
+    <div class="spinner-container">
+      <ion-spinner color="primary" *ngIf="isLoading"></ion-spinner>
+    </div>
+    <ng-container *ngIf="loadedOffers?.length">
+      <ion-row
+        *ngFor="let offer of loadedOffers"
+        class="no-padding-x offer-item"
+      >
+        <ion-col size="5">
+          <img [src]="offer?.offerImages?.[0]" class="img-rounded" />
+        </ion-col>
+        <ion-col size="7" class="ion-display-flex ion-flex-column">
+          <ion-row>
+            <ion-col size="12" class="ion-display-flex ion-flex-column">
+              <h5 class="title-item">{{offer?.offerTitle| titlecase}}</h5>
+              <ion-label color="primary"
+                >{{offer?.offerPrice|currency}} / month</ion-label
+              >
+              <ion-text class="text-item">{{offer?.offerDescription}}</ion-text>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col>
+              <ion-text [color]="offer?.isBooked ? 'danger' :'success'"
+                >{{offer?.isBooked ? 'Booked' :'Bookable'}}</ion-text
+              ></ion-col
+            >
+          </ion-row>
+        </ion-col>
+      </ion-row>
+    </ng-container>
+    <div class="fallback-container" *ngIf="!loadedOffers?.length && !isLoading">
+      <ion-img
+        class="image-fallback"
+        src="../../../assets/images/No Data Animation.gif"
+      ></ion-img>
+    </div>
+  </ion-grid>
+</ion-content>

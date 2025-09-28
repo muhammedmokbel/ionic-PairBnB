@@ -1,0 +1,90 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/places/tabs/discover"></ion-back-button>
+    </ion-buttons>
+    <ion-title>place-detail</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <swiper-container>
+    <swiper-slide *ngFor="let image of selectedPlace?.offerImages"
+      ><img [src]="image" style="height: 240px; width: 100%"
+    /></swiper-slide>
+  </swiper-container>
+
+  <ion-grid *ngIf="selectedPlace">
+    <ion-row>
+      <ion-col>
+        <h3>{{selectedPlace?.offerTitle| uppercase}}</h3>
+      </ion-col>
+    </ion-row>
+
+    <ion-row>
+      <ion-col>
+        <ng-container *ngFor="let star of [1,2,3,4,5]; let i = index">
+          <ion-icon
+            color="primary"
+            [name]=" 
+      i + 0.5 < (selectedPlace?.rating ?? 0)
+      ? 'star'
+      : i < (selectedPlace?.rating ?? 0)
+      ? 'star-half'
+      : 'star-outline'"
+          ></ion-icon>
+        </ng-container>
+        <ion-text class="rating-text">{{selectedPlace?.rating}}</ion-text>
+      </ion-col>
+    </ion-row>
+
+    <ion-row>
+      <ion-col>
+        <ion-label>{{selectedPlace?.offerDescription}}</ion-label>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <ion-list>
+    <ion-item lines="none">
+      <ion-icon name="cash" slot="start" color="primary"></ion-icon>
+      <ion-label class="detail-item-label" slot="start">Price</ion-label>
+      <ion-text>{{selectedPlace?.offerPrice| currency}} / month</ion-text>
+    </ion-item>
+    <ion-item lines="none">
+      <ion-icon name="ticket" slot="start" color="primary"></ion-icon>
+      <ion-label class="detail-item-label" slot="start">Book status</ion-label>
+      <ion-text [ngClass]="!selectedPlace?.isBooked ? 'bookable' :'booked'"
+        >{{!selectedPlace?.isBooked ? 'Bookable' : 'Booked'}}</ion-text
+      >
+    </ion-item>
+    <ion-item lines="none">
+      <ion-icon slot="start" color="primary" name="map"></ion-icon>
+      <ion-label class="detail-item-label" slot="start">Address</ion-label>
+      <ion-text>{{selectedPlace?.offerlocation?.address}} </ion-text>
+    </ion-item>
+  </ion-list>
+  <ion-grid *ngIf="selectedPlace">
+    <ion-row>
+      <ion-col>
+        <ion-img [src]="selectedPlace.offerlocation.locationImageUrl"></ion-img>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+  <ng-container *ngIf="selectedPlace">
+    <ion-grid *ngIf="canBook(selectedPlace.offerOwnerId)">
+      <ion-row>
+        <ion-col>
+          <ion-button
+            expand="block"
+            [disabled]="selectedPlace?.isBooked"
+            (click)="onBookPlace()"
+            color="primary"
+          >
+            {{!selectedPlace?.isBooked ? 'Book Now' :'Booked' }}
+          </ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ng-container>
+</ion-content>

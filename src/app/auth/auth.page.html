@@ -1,0 +1,99 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>{{isLogin ? 'Login' : 'Sign up'}}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <form
+    #loginForm="ngForm"
+    (ngSubmit)="isLogin ? onLogin(loginForm) : onSignUp(loginForm)  "
+  >
+    <ion-grid>
+      <ion-row>
+        <ion-col>
+          <div
+            class="ion-display-flex ion-justify-content-center ion-align-items-center"
+          >
+            <ion-img src="assets/images/rent_4.gif"></ion-img>
+          </div>
+        </ion-col>
+      </ion-row>
+      <ion-row>
+        <ion-col size="12">
+          <ion-item>
+            <ion-input
+              ngModel
+              name="email"
+              type="email"
+              required
+              [label]="isLogin ? 'E-mail' : 'Enter E-mail'"
+              email
+              labelPlacement="floating"
+              #emailCtrl="ngModel"
+            ></ion-input>
+          </ion-item>
+        </ion-col>
+      </ion-row>
+      <ion-row
+        *ngIf="emailCtrl.invalid && (emailCtrl.dirty || emailCtrl.touched)"
+        class="ion-padding"
+      >
+        <ion-col>
+          <ion-text color="danger">should be valid E-mail</ion-text>
+        </ion-col>
+      </ion-row>
+      <ion-row>
+        <ion-col>
+          <ion-item>
+            <ion-input
+              ngModel
+              name="password"
+              required
+              minlength="8"
+              type="password"
+              [label]="isLogin ? 'Password' : 'Enter new Password'"
+              labelPlacement="floating"
+              #passwordCtrl="ngModel"
+            ></ion-input>
+          </ion-item>
+        </ion-col>
+      </ion-row>
+      <ion-row
+        *ngIf="passwordCtrl.invalid && (passwordCtrl.dirty || passwordCtrl.touched)"
+        class="ion-padding"
+      >
+        <ion-col>
+          <ion-text color="danger"
+            >the password should be at least 8 characters</ion-text
+          >
+        </ion-col>
+      </ion-row>
+      <ion-row>
+        <ion-col>
+          <ion-button
+            (click)="onSwitchMode(loginForm)"
+            type="button"
+            expand="block"
+            color="primary"
+            fill="clear"
+          >
+            {{isLogin ? 'Switch to SignUP' : 'Already have an account?' }}
+          </ion-button>
+        </ion-col>
+      </ion-row>
+      <ion-row>
+        <ion-col>
+          <ion-button
+            [disabled]="!loginForm.valid"
+            type="submit"
+            expand="block"
+            color="primary"
+          >
+            {{isLogin ? 'Login' : 'Register'}}
+          </ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </form>
+</ion-content>

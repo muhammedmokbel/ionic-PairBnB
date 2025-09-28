@@ -1,0 +1,23 @@
+<div>
+  <ion-button expand="block" (click)="openMap()" class="primary">
+    <ion-icon slot="start" name="map-outline"></ion-icon>
+    <ion-label>Pick the location</ion-label>
+  </ion-button>
+</div>
+
+<ion-list *ngIf="addressText && selectedLocationUrl">
+  <ion-item>
+    <ion-row>
+      <ion-col size="4">
+        <ion-label>Address : </ion-label>
+      </ion-col>
+      <ion-col size="8">
+        <ion-label>{{ addressText }}</ion-label>
+      </ion-col>
+    </ion-row>
+  </ion-item>
+</ion-list>
+
+<div class="map-container" *ngIf="selectedLocationUrl">
+  <ion-img [src]="selectedLocationUrl"></ion-img>
+</div>

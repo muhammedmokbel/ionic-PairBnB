@@ -1,0 +1,149 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/places/tabs/offers"></ion-back-button>
+    </ion-buttons>
+    <ion-title>New Offer</ion-title>
+    <ion-buttons slot="end">
+      <ion-button
+        [disabled]="form.invalid"
+        (click)="onCreateOffer()"
+        fill="clear"
+      >
+        <ion-icon name="checkmark" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <form [formGroup]="form" (ngSubmit)="onCreateOffer()">
+    <ion-grid>
+      <ion-row>
+        <ion-col size-md="6" offset-md="3">
+          <ion-item>
+            <ion-input
+              formControlName="title"
+              label="Offer Title"
+              labelPlacement="floating"
+            ></ion-input>
+          </ion-item>
+        </ion-col>
+      </ion-row>
+      <ion-row
+        *ngIf="form.controls['title'].invalid && (form.controls['title'].dirty || form.controls['title'].touched)"
+        class="ion-padding"
+      >
+        <ion-col>
+          <ion-text color="danger"
+            >the offer title is required and must be more than 2
+            characters</ion-text
+          >
+        </ion-col>
+      </ion-row>
+
+      <ion-row>
+        <ion-col size-md="6" offset-md="3">
+          <ion-item>
+            <ion-textarea
+              label="Offer Description"
+              labelPlacement="floating"
+              rows="3"
+              formControlName="description"
+            ></ion-textarea>
+          </ion-item>
+        </ion-col>
+      </ion-row>
+      <ion-row
+        *ngIf="form.controls['description'].invalid && (form.controls['description'].dirty || form.controls['description'].touched)"
+        class="ion-padding"
+      >
+        <ion-col>
+          <ion-text color="danger"
+            >thie offer description is required and max Length should be less
+            than 180 characters</ion-text
+          >
+        </ion-col>
+      </ion-row>
+
+      <ion-row>
+        <ion-col size-md="6" offset-md="3">
+          <ion-item>
+            <ion-input
+              type="number"
+              formControlName="price"
+              label="Offer Price"
+              labelPlacement="floating"
+            ></ion-input>
+          </ion-item>
+        </ion-col>
+      </ion-row>
+
+      <ion-row
+        *ngIf="form.controls['price'].invalid && (form.controls['price'].dirty || form.controls['price'].touched)"
+        class="ion-padding"
+      >
+        <ion-col>
+          <ion-text color="danger"
+            >thie offer price is required and the price should be greater than
+            0</ion-text
+          >
+        </ion-col>
+      </ion-row>
+
+      <!-- <ion-row>
+        <ion-col size="6" size-md="6" offset-md="3">
+          <ion-item>
+            <div class="ion-display-flex ion-flex-column">
+              <ion-label class="ion-margin-bottom">Avaliable From</ion-label>
+              <ion-datetime-button datetime="dateFrom"></ion-datetime-button>
+            </div>
+            <ion-modal [keepContentsMounted]="true">
+              <ng-template>
+                <ion-datetime
+                  [min]="minDate"
+                  formControlName="dateFrom"
+                  presentation="date"
+                  id="dateFrom"
+                ></ion-datetime>
+              </ng-template>
+            </ion-modal>
+          </ion-item>
+        </ion-col>
+        <ion-col size="6" size-md="6" offset-md="3">
+          <ion-item>
+            <div class="ion-display-flex ion-flex-column">
+              <ion-label class="ion-margin-bottom">Avaliable To</ion-label>
+              <ion-datetime-button datetime="dateTo"></ion-datetime-button>
+            </div>
+            <ion-modal [keepContentsMounted]="true">
+              <ng-template>
+                <ion-datetime
+                  [min]="form.value.dateFrom"
+                  formControlName="dateTo"
+                  presentation="date"
+                  id="dateTo"
+                ></ion-datetime>
+              </ng-template>
+            </ion-modal>
+          </ion-item>
+        </ion-col>
+      </ion-row> -->
+      <ion-row>
+        <ion-col>
+          <app-location-picker
+            (onPickedLocation)="onPickedLocation($event)"
+          ></app-location-picker>
+        </ion-col>
+      </ion-row>
+
+      <ion-row>
+        <ion-col>
+          <app-image-picker
+            (onPickedImage)="onPickedImage($event)"
+          ></app-image-picker>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </form>
+</ion-content>

@@ -1,0 +1,45 @@
+.img-rounded {
+  border-radius: 10px;
+}
+.text-item {
+  font-size: 14px;
+  margin-top: 8px;
+  margin-bottom: 8px;
+  letter-spacing: 0.2px;
+}
+
+.offer-item {
+  border: 1px dashed #b88a44;
+
+  margin: 8px 12px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); /* x, y, blur, color */
+}
+.no-padding-x {
+  padding-left: 0;
+  padding-right: 0;
+}
+.no-padding-y {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.title-item {
+  margin-top: 0;
+  font-size: 24px;
+}
+
+.spinner-container {
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.image-fallback {
+  width: 150px;
+  height: 150px;
+}
+.fallback-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}

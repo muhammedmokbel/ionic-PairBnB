@@ -1,4 +1,6 @@
 import { Component } from '@angular/core';
+import { AuthService } from './auth/auth';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-root',
@@ -7,5 +9,10 @@ import { Component } from '@angular/core';
   standalone: false,
 })
 export class AppComponent {
-  constructor() {}
+  constructor(private _authService: AuthService, private router: Router) {}
+
+  onLogout() {
+    this._authService.logout();
+    this.router.navigateByUrl('/auth');
+  }
 }
